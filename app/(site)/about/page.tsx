@@ -369,6 +369,16 @@ export default function AboutPage() {
               keep communities safe and solvent.
             </p>
           </div>
+          <div style={{ marginTop: 48, borderRadius: 14, overflow: 'hidden', border: `1px solid ${RULE}` }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-nervous-system.png"
+              alt="Isometric illustration of city buildings connected to a central pulse waveform, representing CityPULSE sensing infrastructure risk"
+              width={1920}
+              height={1080}
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
+          </div>
         </div>
       </section>
 

@@ -360,6 +360,17 @@ export default function ImpactPage() {
             </p>
           </div>
 
+          <div style={{ marginBottom: 56, borderRadius: 14, overflow: 'hidden', border: `1px solid ${RULE}` }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-impact.png"
+              alt="Isometric illustration of a neighborhood with houses, a park, and a water tower protected by a glowing shield, representing CityPULSE's community impact"
+              width={1920}
+              height={1080}
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+            />
+          </div>
+
           {/* Headline metrics — serif big */}
           <div
             className="grid-4"
