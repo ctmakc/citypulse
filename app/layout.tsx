@@ -1,26 +1,44 @@
 import type { Metadata } from "next";
-import { Spectral, Archivo, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Analytics from "@/components/analytics/Analytics";
 import { OrganizationJsonLd, SoftwareApplicationJsonLd } from "@/components/seo/JsonLd";
 
-const spectral = Spectral({
+// Шрифты лежат в ./fonts (латиница из github.com/google/fonts): сборка не ходит в Google Fonts —
+// 08.12 ночная сборка другого сайта упала в загрузчике Google, когда тот отдал ссылку без расширения.
+// Имена семейств «spectral» / «archivo» совпадают с "Spectral" / "Archivo" в стилях страниц
+// (регистр в именах шрифтов не важен).
+const spectral = localFont({
+  src: [
+    { path: "./fonts/Spectral-400-normal-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Spectral-500-normal-latin.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Spectral-600-normal-latin.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Spectral-700-normal-latin.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Spectral-400-italic-latin.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/Spectral-500-italic-latin.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/Spectral-600-italic-latin.woff2", weight: "600", style: "italic" },
+    { path: "./fonts/Spectral-700-italic-latin.woff2", weight: "700", style: "italic" },
+  ],
   variable: "--font-spectral",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const archivo = Archivo({
+const archivo = localFont({
+  src: [{ path: "./fonts/Archivo-normal-latin.woff2", weight: "400 800", style: "normal" }],
   variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const ibmPlexMono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-400-normal-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexMono-500-normal-latin.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/IBMPlexMono-600-normal-latin.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/IBMPlexMono-700-normal-latin.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-ibm-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const SITE_URL = "https://citypulse-beta.vercel.app";
